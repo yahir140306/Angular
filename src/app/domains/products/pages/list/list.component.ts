@@ -5,6 +5,7 @@ import {
   // OnInit,
   // OnChanges,
   input,
+  resource,
   // signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -16,7 +17,6 @@ import { ProductService } from '@shared/services/product.service';
 import { CategoryService } from '@shared/services/category.service';
 import { Category } from '@shared/models/category.model';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
 
 @Component({
   selector: 'app-list',
@@ -44,11 +44,8 @@ export default class ListComponent {
   //   initialValue: [],
   // });
 
-  categoriesResource = rxResource({
-    loader: () =>
-      this.categoryService
-        .getAll()
-        .pipe(map((categories) => this.filterAllowedCategories(categories))),
+  categoriesResource = resource({
+    loader: () => this.categoryService.getAllPromise(),
   });
 
   productsResource = rxResource({
